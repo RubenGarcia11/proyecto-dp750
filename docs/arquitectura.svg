@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .t{font-size:15px;font-weight:600;fill:#0f172a}
+      .s{font-size:12px;fill:#334155}
+      .m{font-size:11px;fill:#475569;font-family:Menlo,Consolas,monospace}
+      .h{font-size:13px;font-weight:700;letter-spacing:.04em;fill:#475569}
+      .ln{stroke:#334155;stroke-width:1.6;fill:none;marker-end:url(#a)}
+      .lb{font-size:11px;fill:#1e293b;font-style:italic}
+    </style>
+  </defs>
+  <rect width="1280" height="720" fill="#ffffff"/>
+  <text x="640" y="34" text-anchor="middle" font-size="21" font-weight="700" fill="#0f172a">Procesamiento de datos de sensores IoT · Azure Databricks</text>
+
+  <!-- Generador -->
+  <rect x="20" y="70" width="210" height="440" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="5 4"/>
+  <text x="125" y="94" text-anchor="middle" class="h">ORIGEN DE DATOS</text>
+  <rect x="40" y="115" width="170" height="130" rx="8" fill="#e0f2fe" stroke="#0284c7"/>
+  <text x="125" y="142" text-anchor="middle" class="t">Vivienda simulada</text>
+  <text x="125" y="164" text-anchor="middle" class="s">16 sensores: temperatura,</text>
+  <text x="125" y="180" text-anchor="middle" class="s">humedad, CO₂, presión,</text>
+  <text x="125" y="196" text-anchor="middle" class="s">potencia, energía,</text>
+  <text x="125" y="212" text-anchor="middle" class="s">puerta y movimiento</text>
+  <path d="M125 245 V285" class="ln"/>
+  <rect x="40" y="288" width="170" height="130" rx="8" fill="#fef9c3" stroke="#ca8a04"/>
+  <text x="125" y="314" text-anchor="middle" class="t">Generador Python</text>
+  <text x="125" y="334" text-anchor="middle" class="m">generar_datos.py</text>
+  <text x="125" y="358" text-anchor="middle" class="s">lote 1 · inicial</text>
+  <text x="125" y="374" text-anchor="middle" class="s">lote 2 · incremental</text>
+  <text x="125" y="390" text-anchor="middle" class="s">lote 3 · con errores</text>
+  <text x="125" y="408" text-anchor="middle" class="s">JSONL, escritura atómica</text>
+  <!-- Databricks -->
+  <rect x="250" y="70" width="1010" height="560" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="270" y="96" class="h" fill="#c2410c">AZURE DATABRICKS · SERVERLESS · UNITY CATALOG  —  catálogo iot_hogar</text>
+
+  <!-- Lakeflow job bar -->
+  <rect x="270" y="110" width="970" height="62" rx="8" fill="#ede9fe" stroke="#7c3aed"/>
+  <text x="285" y="132" class="t">Lakeflow Job  iot-hogar-pipeline</text>
+  <text x="285" y="152" class="m">setup → bronze_estados ∥ bronze_entidades → silver_lecturas ∥ silver_dim_sensor → gold_marts → validacion</text>
+  <text x="1225" y="132" text-anchor="end" class="s">trigger: llegada de ficheros · reintentos</text>
+  <text x="1225" y="152" text-anchor="end" class="s">notificación por email · alerta de duración</text>
+
+  <path d="M210 353 H298" class="ln"/>
+  <!-- landing -->
+  <rect x="300" y="200" width="150" height="300" rx="8" fill="#f8fafc" stroke="#64748b"/>
+  <text x="375" y="226" text-anchor="middle" class="t">Volume</text>
+  <text x="375" y="244" text-anchor="middle" class="m">bronze.landing</text>
+  <text x="375" y="282" text-anchor="middle" class="m">estados/</text>
+  <text x="375" y="300" text-anchor="middle" class="m">AAAA/MM/DD/*.jsonl</text>
+  <text x="375" y="336" text-anchor="middle" class="m">entidades/</text>
+  <text x="375" y="354" text-anchor="middle" class="m">AAAA/MM/DD/*.jsonl</text>
+  <text x="375" y="470" text-anchor="middle" class="s">ficheros crudos</text>
+  <path d="M450 350 H490" class="ln"/>
+
+  <!-- bronze -->
+  <rect x="492" y="200" width="170" height="300" rx="8" fill="#fde7d3" stroke="#b45309"/>
+  <text x="577" y="226" text-anchor="middle" class="t">BRONZE</text>
+  <text x="577" y="244" text-anchor="middle" class="lb">Auto Loader · availableNow</text>
+  <text x="577" y="272" text-anchor="middle" class="m">estados_raw</text>
+  <text x="577" y="292" text-anchor="middle" class="m">entidades_raw</text>
+  <text x="577" y="330" text-anchor="middle" class="s">append-only</text>
+  <text x="577" y="348" text-anchor="middle" class="s">_corrupt_record</text>
+  <text x="577" y="366" text-anchor="middle" class="s">_rescued_data (drift)</text>
+  <text x="577" y="384" text-anchor="middle" class="s">_source_file (linaje)</text>
+  <path d="M662 350 H705" class="ln"/>
+
+  <!-- silver -->
+  <rect x="707" y="200" width="190" height="300" rx="8" fill="#e2e8f0" stroke="#475569"/>
+  <text x="802" y="226" text-anchor="middle" class="t">SILVER</text>
+  <text x="802" y="244" text-anchor="middle" class="lb">incremental (watermark)</text>
+  <text x="802" y="268" text-anchor="middle" class="m">lecturas</text>
+  <text x="802" y="285" text-anchor="middle" class="s">MERGE (entity_id, ts)</text>
+  <text x="802" y="310" text-anchor="middle" class="m">dim_sensor</text>
+  <text x="802" y="326" text-anchor="middle" class="s">SCD Tipo 2</text>
+  <text x="802" y="358" text-anchor="middle" class="m">lecturas_rechazadas</text>
+  <text x="802" y="374" text-anchor="middle" class="s">cuarentena + motivos</text>
+  <text x="802" y="410" text-anchor="middle" class="s">reglas R01–R06</text>
+  <text x="802" y="426" text-anchor="middle" class="s">normalización °F→°C, kW→W</text>
+  <text x="802" y="442" text-anchor="middle" class="s">deduplicación</text>
+  <path d="M897 350 H940" class="ln"/>
+
+  <!-- gold -->
+  <rect x="942" y="200" width="150" height="300" rx="8" fill="#fef3c7" stroke="#d97706"/>
+  <text x="1017" y="226" text-anchor="middle" class="t">GOLD</text>
+  <text x="1017" y="244" text-anchor="middle" class="lb">replaceWhere por fecha</text>
+  <text x="1017" y="272" text-anchor="middle" class="m">sensor_horario</text>
+  <text x="1017" y="298" text-anchor="middle" class="m">energia_diaria</text>
+  <text x="1017" y="324" text-anchor="middle" class="m">confort_diario</text>
+  <text x="1017" y="350" text-anchor="middle" class="m">v_estado_actual</text>
+  <text x="1017" y="400" text-anchor="middle" class="s">3 data marts</text>
+  <text x="1017" y="416" text-anchor="middle" class="s">incrementales</text>
+  <path d="M1092 350 H1120" class="ln"/>
+
+  <!-- consumo -->
+  <rect x="1122" y="200" width="118" height="300" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="1181" y="226" text-anchor="middle" class="t">CONSUMO</text>
+  <text x="1181" y="262" text-anchor="middle" class="s">vistas seguras</text>
+  <text x="1181" y="290" text-anchor="middle" class="s">filtro de filas</text>
+  <text x="1181" y="308" text-anchor="middle" class="s">(estancias</text>
+  <text x="1181" y="324" text-anchor="middle" class="s">privadas)</text>
+  <text x="1181" y="352" text-anchor="middle" class="s">máscara de</text>
+  <text x="1181" y="368" text-anchor="middle" class="s">consumo</text>
+  <text x="1181" y="410" text-anchor="middle" class="s">GRANT a</text>
+  <text x="1181" y="426" text-anchor="middle" class="m">account users</text>
+
+  <!-- ops -->
+  <rect x="492" y="525" width="600" height="88" rx="8" fill="#f0fdfa" stroke="#0d9488"/>
+  <text x="510" y="550" class="t">OPS · monitorización</text>
+  <text x="510" y="572" class="m">ejecuciones · metricas_calidad · watermarks · bench_lecturas</text>
+  <text x="510" y="594" class="s">historial de tareas · métricas por lote (insertadas, actualizadas, duplicadas, rechazadas)</text>
+  <rect x="1110" y="525" width="130" height="88" rx="8" fill="#fae8ff" stroke="#a21caf"/>
+  <text x="1175" y="552" text-anchor="middle" class="t">Gobierno</text>
+  <text x="1175" y="572" text-anchor="middle" class="s">tags · comentarios</text>
+  <text x="1175" y="588" text-anchor="middle" class="s">propietarios</text>
+  <text x="1175" y="604" text-anchor="middle" class="s">linaje UC</text>
+  <rect x="300" y="525" width="170" height="88" rx="8" fill="#f8fafc" stroke="#64748b"/>
+  <text x="385" y="552" text-anchor="middle" class="t">Volume</text>
+  <text x="385" y="572" text-anchor="middle" class="m">ops.checkpoints</text>
+  <text x="385" y="592" text-anchor="middle" class="s">estado de Auto Loader</text>
+
+  <!-- GitHub / bundle -->
+  <rect x="20" y="540" width="210" height="160" rx="10" fill="#f8fafc" stroke="#0f172a"/>
+  <text x="125" y="566" text-anchor="middle" class="t">GitHub</text>
+  <text x="125" y="588" text-anchor="middle" class="m">src/ notebooks/ sql/</text>
+  <text x="125" y="606" text-anchor="middle" class="m">tests/ config/ resources/</text>
+  <text x="125" y="636" text-anchor="middle" class="s">Databricks Asset Bundle</text>
+  <text x="125" y="654" text-anchor="middle" class="m">databricks bundle deploy</text>
+  <text x="125" y="680" text-anchor="middle" class="s">pytest (local + Databricks)</text>
+  <path d="M230 640 H270 V172" class="ln"/>
+  <text x="276" y="660" class="lb">despliegue del job y del código</text>
+</svg>

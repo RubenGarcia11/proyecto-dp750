@@ -1,0 +1,4 @@
+# Desarrollo y pruebas locales (requiere Java 17 o 21)
+pyspark==4.0.1
+delta-spark==4.0.0
+pytest>=8

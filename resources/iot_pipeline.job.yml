@@ -1,0 +1,99 @@
+# Lakeflow Job: pipeline IoT (Bloque F).
+# Cómputo: serverless (sin definición de cluster -> las tareas de notebook usan serverless).
+resources:
+  jobs:
+    iot_pipeline:
+      name: iot-hogar-pipeline
+      description: >
+        Ingesta incremental de sensores IoT (Auto Loader) -> limpieza, calidad y MERGE
+        (silver) -> dimensión SCD2 -> data marts gold -> validación de extremo a extremo.
+      tags:
+        proyecto: dp750
+        dominio: iot
+      max_concurrent_runs: 1        # evita dos ejecuciones simultáneas sobre los mismos watermarks
+
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: fail_task           # demo de errores: nombre de tarea en la que inyectar un fallo
+          default: ""
+
+      # Disparador por llegada de ficheros al Volume de landing (el generador sube -> el job arranca).
+      # En target dev queda en pausa; activarlo desde la UI o con pause_status: UNPAUSED.
+      trigger:
+        pause_status: PAUSED
+        file_arrival:
+          url: /Volumes/${var.catalog}/bronze/landing/
+          min_time_between_triggers_seconds: 600
+
+      email_notifications:
+        on_failure:
+          - ${workspace.current_user.userName}
+
+      timeout_seconds: 3600
+      health:
+        rules:
+          - metric: RUN_DURATION_SECONDS
+            op: GREATER_THAN
+            value: 1200
+
+      tasks:
+        - task_key: setup
+          notebook_task:
+            notebook_path: ../notebooks/00_setup.py
+            base_parameters:
+              run_id: "{{job.run_id}}"
+
+        - task_key: bronze_estados
+          depends_on: [{ task_key: setup }]
+          max_retries: 2
+          min_retry_interval_millis: 30000
+          notebook_task:
+            notebook_path: ../notebooks/01_bronze_ingesta.py
+            base_parameters:
+              dataset: estados
+              run_id: "{{job.run_id}}"
+
+        - task_key: bronze_entidades
+          depends_on: [{ task_key: setup }]
+          max_retries: 2
+          min_retry_interval_millis: 30000
+          notebook_task:
+            notebook_path: ../notebooks/01_bronze_ingesta.py
+            base_parameters:
+              dataset: entidades
+              run_id: "{{job.run_id}}"
+
+        - task_key: silver_lecturas
+          depends_on: [{ task_key: bronze_estados }]
+          max_retries: 1
+          min_retry_interval_millis: 30000
+          notebook_task:
+            notebook_path: ../notebooks/02_silver_lecturas.py
+            base_parameters:
+              run_id: "{{job.run_id}}"
+
+        - task_key: silver_dim_sensor
+          depends_on: [{ task_key: bronze_entidades }]
+          max_retries: 1
+          notebook_task:
+            notebook_path: ../notebooks/03_silver_dim_sensor.py
+            base_parameters:
+              run_id: "{{job.run_id}}"
+
+        - task_key: gold_marts
+          depends_on:
+            - task_key: silver_lecturas
+            - task_key: silver_dim_sensor
+          max_retries: 1
+          notebook_task:
+            notebook_path: ../notebooks/04_gold_marts.py
+            base_parameters:
+              run_id: "{{job.run_id}}"
+
+        - task_key: validacion
+          depends_on: [{ task_key: gold_marts }]
+          notebook_task:
+            notebook_path: ../notebooks/05_validacion.py
+            base_parameters:
+              run_id: "{{job.run_id}}"

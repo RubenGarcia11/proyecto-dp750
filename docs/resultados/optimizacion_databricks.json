@@ -1,0 +1,60 @@
+{
+  "tabla": "iot_hogar.ops.bench_lecturas",
+  "filas": 844680,
+  "consulta": {
+    "sensor": "sensor.salon_temperatura_r7",
+    "desde": "2026-11-03",
+    "hasta": "2026-11-09"
+  },
+  "optimize": {
+    "numFilesAdded": 1,
+    "numFilesRemoved": 200
+  },
+  "antes": {
+    "escenario": "ANTES (ficheros pequeños, sin ordenar)",
+    "ficheros_tabla": 200,
+    "tamano_mb": 6.44,
+    "ficheros_leidos": 200,
+    "filas_resultado": 168,
+    "tiempo_mediana_s": 0.618,
+    "tiempos_s": [
+      0.612,
+      0.665,
+      0.603,
+      0.731,
+      0.618
+    ]
+  },
+  "despues": {
+    "escenario": "DESPUÉS (OPTIMIZE + ZORDER)",
+    "ficheros_tabla": 1,
+    "tamano_mb": 1.35,
+    "ficheros_leidos": 1,
+    "filas_resultado": 168,
+    "tiempo_mediana_s": 0.398,
+    "tiempos_s": [
+      0.378,
+      0.356,
+      0.426,
+      0.398,
+      0.45
+    ]
+  },
+  "mejora_tiempo_pct": 35.6,
+  "reduccion_ficheros_leidos_pct": 99.5,
+  "liquid_clustering": {
+    "escenario": "LIQUID CLUSTERING",
+    "ficheros_tabla": 1,
+    "tamano_mb": 1.31,
+    "ficheros_leidos": 1,
+    "filas_resultado": 168,
+    "tiempo_mediana_s": 0.374,
+    "tiempos_s": [
+      0.362,
+      0.374,
+      0.414,
+      0.383,
+      0.366
+    ]
+  }
+}

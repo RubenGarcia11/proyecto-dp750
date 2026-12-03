@@ -1,0 +1,31 @@
+# Databricks Asset Bundle del proyecto (Bloque H: despliegue reproducible).
+#
+#   databricks bundle validate
+#   databricks bundle deploy            # target dev por defecto
+#   databricks bundle run iot_pipeline  # lanza el Lakeflow Job
+#
+# La autenticación se toma del perfil de ~/.databrickscfg o de DATABRICKS_HOST/DATABRICKS_TOKEN.
+bundle:
+  name: iot_hogar_dp750
+
+include:
+  - resources/*.yml
+
+sync:
+  exclude:            # lo que está en .gitignore (p.ej. data/landing) tampoco se sube
+    - docs/**
+    - presentation/**
+
+variables:
+  catalog:
+    description: Catálogo de Unity Catalog donde se crea el lakehouse
+    default: iot_hogar
+
+targets:
+  dev:
+    mode: development          # prefija recursos con [dev usuario] y pausa disparadores
+    default: true
+  prod:
+    mode: production
+    workspace:
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/prod

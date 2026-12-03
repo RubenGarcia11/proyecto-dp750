@@ -1,0 +1,45 @@
+{
+  "tabla": "spark_catalog.ops.bench_lecturas",
+  "filas": 841600,
+  "consulta": {
+    "sensor": "sensor.salon_temperatura_r7",
+    "desde": "2026-11-03",
+    "hasta": "2026-11-09"
+  },
+  "optimize": {
+    "numFilesAdded": 3,
+    "numFilesRemoved": 200
+  },
+  "antes": {
+    "escenario": "ANTES (ficheros pequeños, sin ordenar)",
+    "ficheros_tabla": 200,
+    "tamano_mb": 14.18,
+    "ficheros_leidos": 199,
+    "filas_resultado": 168,
+    "tiempo_mediana_s": 0.499,
+    "tiempos_s": [
+      0.647,
+      0.499,
+      0.499,
+      0.357,
+      0.369
+    ]
+  },
+  "despues": {
+    "escenario": "DESPUÉS (OPTIMIZE + ZORDER)",
+    "ficheros_tabla": 3,
+    "tamano_mb": 4.97,
+    "ficheros_leidos": 1,
+    "filas_resultado": 168,
+    "tiempo_mediana_s": 0.199,
+    "tiempos_s": [
+      0.221,
+      0.232,
+      0.193,
+      0.199,
+      0.191
+    ]
+  },
+  "mejora_tiempo_pct": 60.1,
+  "reduccion_ficheros_leidos_pct": 99.5
+}

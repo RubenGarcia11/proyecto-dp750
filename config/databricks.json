@@ -1,0 +1,7 @@
+{
+  "env": "databricks",
+  "catalog": "iot_hogar",
+  "landing_path": "/Volumes/iot_hogar/bronze/landing",
+  "checkpoint_path": "/Volumes/iot_hogar/ops/checkpoints",
+  "timezone": "Europe/Madrid"
+}

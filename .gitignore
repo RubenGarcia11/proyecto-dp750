@@ -1,0 +1,25 @@
+# Secretos y configuración local
+.env
+.databrickscfg
+*.pem
+
+# Datos generados en local (se regeneran con scripts/generar_datos.py)
+data/landing/
+
+# Databricks Asset Bundles
+.databricks/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+spark-warehouse/
+metastore_db/
+derby.log
+
+# SO / editores
+.DS_Store
+.idea/
+.vscode/
